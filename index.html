@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坦克军团 · 自动兵棋推演台 v0.1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-game="alamein">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgHex" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6c477"/>
+              <stop offset="1" stop-color="#90713a"/>
+            </linearGradient>
+          </defs>
+          <polygon points="22,2 41,13 41,35 22,46 3,35 3,13" fill="#12170f" stroke="url(#bgHex)" stroke-width="2.6"/>
+          <polygon points="22,8 35.5,16 35.5,32 22,40 8.5,32 8.5,16" fill="none" stroke="rgba(230,196,119,0.38)" stroke-width="1"/>
+          <path d="M13 30h18v4H13zM16 23h9l3 7h-12zM24 21h9v3h-9zM33 26h3v4h-3z" fill="url(#bgHex)"/>
+          <path d="M22 11l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9z" fill="none" stroke="rgba(255,230,170,0.75)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>坦克军团<span>自动兵棋推演台</span></h1>
+        <p class="brand-sub">Panzer Corps · Auto Wargame Table · v0.1</p>
+      </div>
+    </div>
+    <nav class="game-tabs" id="gameTabs"></nav>
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="btnRules" title="查看规则与战斗结果表">规则速览</button>
+      <button class="btn btn-ghost" id="btnRestart" title="以新随机种子重开当前战役">重开本局</button>
+    </div>
+  </header>
+
+  <section class="controlbar">
+    <div class="ctl-group">
+      <span class="lbl">对局模式</span>
+      <div class="seg" id="modeSeg">
+        <button data-mode="human">人机对战</button>
+        <button data-mode="hotseat">双人对战</button>
+        <button data-mode="watch">AI 观战</button>
+      </div>
+    </div>
+    <div class="ctl-group" id="humanSideWrap">
+      <span class="lbl">执掌方</span>
+      <div class="seg" id="sideSeg"></div>
+    </div>
+    <div class="ctl-group">
+      <span class="lbl">推演速度</span>
+      <div class="seg" id="speedSeg">
+        <button data-speed="slow">慢</button>
+        <button data-speed="normal">中</button>
+        <button data-speed="fast">快</button>
+        <button data-speed="turbo">极速</button>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="turn-pill" id="turnPill">第 1 回合</div>
+    <button class="btn btn-ghost hidden" id="btnPause">暂停推演</button>
+    <button class="btn btn-ghost hidden" id="btnStep">单步推进</button>
+    <button class="btn btn-ghost" id="btnUndo" title="撤销本阶段内的操作">撤销本阶段</button>
+    <button class="btn btn-gold" id="btnEndPhase">结束阶段 ▸</button>
+  </section>
+
+  <main class="layout">
+    <aside class="left-panel">
+      <div id="leftContent"></div>
+    </aside>
+    <section class="map-area">
+      <div class="map-frame" id="mapViewport">
+        <div class="map-stage" id="mapStage">
+          <img id="mapImg" alt="" draggable="false">
+          <svg id="hexSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="tokenLayer"></div>
+        </div>
+        <div class="map-top-left">
+          <b id="mapGameTitle"></b>
+          <span id="mapSubtitle"></span>
+        </div>
+        <div class="map-zoom">
+          <button class="zoom-btn" id="zoomOut" title="缩小">−</button>
+          <button class="zoom-btn" id="zoomIn" title="放大">+</button>
+          <button class="zoom-btn" id="zoomFit" title="复位视图">复位</button>
+        </div>
+        <div class="map-legend" id="mapLegend"></div>
+        <div class="phase-banner" id="phaseBanner"></div>
+        <div class="ai-thinking" id="aiThinking"><span class="spinner"></span><span id="aiThinkingText">AI 推演中…</span></div>
+        <div class="toast-wrap" id="toastWrap"></div>
+      </div>
+    </section>
+    <aside class="right-panel">
+      <div class="log-head">
+        <h3>战史日志</h3>
+        <span id="logCount"></span>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </aside>
+  </main>
+</div>
+<div id="modalRoot"></div>
+<div id="tooltip"></div>
+<noscript>
+  <div style="position:fixed;inset:0;background:#0b0e0b;color:#e8e2d2;display:flex;align-items:center;justify-content:center;z-index:999">请启用 JavaScript 以运行本程序。</div>
+</noscript>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
